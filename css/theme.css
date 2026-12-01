@@ -1,0 +1,39 @@
+/* Tema visual v3: estética de la demo anterior (negro + verde lima #B79CFF, panel claro con tarjetas blancas) */
+:root{--f-head:Inter,"Segoe UI",system-ui,-apple-system,Roboto,'Helvetica Neue',Arial,sans-serif;--f-body:var(--f-head);--r:20px;--lima:#B79CFF;--lima2:#EFE9FF;--verde:#6D4AD8;--ink:#0D0A14}
+body{-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.3px;font-weight:750}
+/* Menú público: oscuro, lima */
+body.pub{--bg:#08070C;--s1:#100E17;--s2:#15131E;--s3:#1C1928;--bd:#25213A;--bd2:#332D4D;--tx:#EFECF5;--mu:#A49CB8;--ac:#B79CFF;--ac-ink:#0D0A14;--ac-d:#9A7CF0;background:#08070C;background-image:none}
+body.pub .btn{border-radius:999px}
+body.pub .btn.pri{background:var(--lima);border-color:var(--lima);color:var(--ink)}
+/* Panel: claro */
+body:not(.pub){--bg:#F5F4F8;--s1:#ffffff;--s2:#ffffff;--s3:#EFEDF4;--bd:#E7E4EE;--bd2:#D6D1E2;--tx:#0D0A14;--mu:#635C74;--ac:#6D4AD8;--ac-ink:#0D0A14;--ac-d:#5A3BBF;--ok:#0f9d58;--warn:#b77800;--bad:#d92d4b;--info:#1d6fb8;--sh:0 1px 2px rgba(13,10,20,.04),0 8px 30px rgba(13,10,20,.06);background:#F5F4F8;background-image:none}
+body:not(.pub) a{color:var(--verde)}
+body:not(.pub) .btn{border-radius:999px;background:#fff}
+body:not(.pub) .btn.pri{background:var(--lima);border-color:var(--lima);color:var(--ink)}
+body:not(.pub) .btn.pri:hover{background:#9A7CF0}
+body:not(.pub) .top{background:rgba(255,255,255,.88);border-bottom:1px solid var(--bd)}
+body:not(.pub) .card,body:not(.pub) .kpi,body:not(.pub) .tile{background:#fff;border-color:var(--bd);box-shadow:var(--sh);border-radius:20px}
+body:not(.pub) .in,body:not(.pub) select.in,body:not(.pub) textarea.in{background:#fff;border-color:var(--bd2);color:var(--tx)}
+body:not(.pub) .pill-demo{background:var(--lima2);color:#3b2a6b;border-color:#d9ccff}
+/* Barra lateral: negra */
+body:not(.pub) .side{--tx:#ECE9F3;--mu:#A29BB5;--ac:#B79CFF;--bd:#25213A;--bd2:#332D4D;--s2:#17141F;background:#0D0A14;border-right:0;color:#ECE9F3}
+body:not(.pub) .side a{color:#c9d3c4}
+body:not(.pub) .nav a:hover{background:#17141F;color:#fff}
+body:not(.pub) .nav a[aria-current="page"]{background:var(--lima);color:var(--ink);border-color:var(--lima)}
+body:not(.pub) .side .foot{color:#8a968600;color:#8a9686}
+/* Tablas y chips en claro */
+body:not(.pub) table th{background:#f0f3ec;color:#3c473a}
+body:not(.pub) .note{background:var(--lima2);border-color:#d9ccff;color:#2d1f55}
+body:not(.pub) .note.warn{background:#fff6dd;border-color:#f0d58a;color:#5c4300}
+body:not(.pub) .note.bad{background:#fde6ea;border-color:#f3b3bf;color:#7a1226}
+body:not(.pub) .bars .b{background:#0D0A14;border:0}
+body:not(.pub) .hb i{background:#B79CFF;border:1px solid #9a7cf0}
+body:not(.pub) .search{min-width:180px}
+@media (max-width:640px){body:not(.pub) .search{min-width:0}}
+body:not(.pub) .search input{background:#fff}
+body:not(.pub) .pill-demo{white-space:nowrap}
+@media (max-width:1180px){body:not(.pub) .pill-demo{display:none}}
+.pub-leg-n{font-size:1.5rem;letter-spacing:1.5px;color:var(--ac)}
+.pub-hc .pub-tabs{margin:10px 0 14px}
+.pub-hc h3{margin:8px 0}
