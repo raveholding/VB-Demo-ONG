@@ -7,6 +7,8 @@ Organización ficticia, sin nube: los datos de ejemplo se guardan sólo en el na
 - **Acceso del equipo** (`#/acceso`): elegir un usuario de ejemplo (Administración, Supervisión, Mostrador o Voluntariado).
 
 ## Qué muestra
+- **Dispensa con el facturador del Sistema VB:** atajos F1–F12 (medios de donación, Promociones, borrar operación, paciente, cantidad, quitar renglón, buscar y **F12 dispensar**), «⚡ Más dispensados», tarjetas por lote con stock y aporte sugerido, y barra inferior en el celular. F12 abre la confirmación de siempre ya completa (REPROCANN, tope mensual, stock, donación y Factura C simulada).
+- **Combos editables** de flores secas: **10 + 1** y **20 + 2** con un toque en cada renglón; la administración los cambia, pausa o agrega en «Promociones» (F6).
 - **Pacientes** con legajo único (ficha, documentación, REPROCANN con vencimientos y alertas, historia clínica, tarjeta de socio con QR).
 - **Dispensaciones** con trazabilidad del lote de origen y **donaciones voluntarias** (promociones de la dispensa), caja, arqueo y cierres.
 - **Trazabilidad / Stock** y **Cultivo** (genéticas, fases, registros), inventario de insumos.

@@ -19,11 +19,22 @@
       '<div class="row" style="justify-content:space-between;margin-top:14px"><a class="btn sm" href="#/m">Volver al sitio</a><button type="button" class="btn sm" data-act="demo-reiniciar">↺ Reiniciar demo</button></div>' +
       '<p class="hint" style="margin-top:12px">Desarrollado por <b>VINCULAR BUSINESS</b> · <i>Tu idea, en buenas manos.</i></p></div></div>';
   };
+  /* al entrar desde la demo se abre la Dispensa */
+
+  /* datos de la demo: aporte sugerido por lote y combos de flores 10 + 1 y 20 + 2 (editables en Promociones) */
+  g.addEventListener('load', function () { setTimeout(function () {
+    var db = CM.db; if (!db || !db.cfg || db.cfg.demoSeed2) return;
+    var SUG = { flores: 400000, aceite: 2500000, comestible: 600000, crema: 900000 };
+    (db.lotes || []).forEach(function (l) { if (!(l.sug > 0) && SUG[l.prod]) l.sug = SUG[l.prod]; });
+    var base = { min: 0, prods: ['flores'], gens: [], desde: '', hasta: '', dias: [], activo: true, archivada: false, hist: [], creada: { ts: new Date().toISOString(), user: 'Administración' } };
+    db.promos = [Object.assign({ id: 'PR-10MAS1', nombre: '10 + 1', tipo: 'nm', base: 10, extra: 1 }, base), Object.assign({ id: 'PR-20MAS2', nombre: '20 + 2', tipo: 'nm', base: 20, extra: 2 }, base)];
+    db.cfg.demoSeed2 = true; CM.save(); if (CM.render) CM.render();
+  }, 0); });
   CM.acts['demo-entrar'] = function (t) {
     var u = (CM.db.users || []).filter(function (x) { return x.id === t.getAttribute('data-v') && x.activo; })[0]; if (!u) return;
     CM.ses.set(u.id); CM.db.cfg.rol = u.rol; CM.db.cfg.operador = u.nombre;
     if (CM.audit) CM.audit('Ingreso al sistema', u.nombre + ' · rol ' + u.rol + ' (demo)'); CM.save();
-    g.location.hash = '#/inicio'; CM.render();
+    g.location.hash = '#/dispensa'; CM.render();
   };
   CM.acts['demo-reiniciar'] = function () {
     if (!g.confirm('¿Volver a los datos de ejemplo? Se borra lo que cargaste en esta demo.')) return;
