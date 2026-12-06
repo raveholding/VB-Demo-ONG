@@ -24,6 +24,23 @@ html.rdy #splash{display:none}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Tu Asociación Cannábica">
 <link rel="stylesheet" href="css/app.min.css?v=e876649053">
+<style id="vb-login-skin">
+.vbl-on{display:grid!important;grid-template-columns:minmax(0,45%) 55%;grid-auto-rows:auto;align-content:center;justify-items:center;min-height:100vh;padding:24px 0!important;margin:0!important;max-width:none!important;width:100%!important;background:#0B0B0D!important;font-family:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;position:relative}
+.vbl-on>*{grid-column:1}
+.vbl-card{width:min(460px,calc(100% - 32px))!important;max-width:460px!important;background:rgba(20,20,23,.85)!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:0 18px 50px rgba(0,0,0,.28)!important;padding:24px 22px!important;color:#F4F4F5;margin:0 auto!important}
+.vbl-show{grid-column:2!important;grid-row:1/span 20;align-self:stretch;justify-self:stretch;position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:48px;overflow:hidden;background:radial-gradient(900px 600px at 70% 20%,color-mix(in srgb,var(--vbl-acc) 30%,transparent),transparent 60%),radial-gradient(700px 500px at 20% 90%,color-mix(in srgb,var(--vbl-acc) 14%,transparent),transparent 60%),linear-gradient(160deg,#141017,#0B0B0D 60%)}
+.vbl-on h1,.vbl-on h2,.vbl-sw h2{font-family:inherit!important}
+.vbl-sw{max-width:520px;width:100%;color:#F4F4F5}.vbl-sw h2{font-size:34px;line-height:1.15;margin:0 0 8px;font-weight:700;letter-spacing:-.02em;color:#fff}.vbl-sw>p{margin:0 0 22px;color:#C9C9CE;font-size:16px}
+.vbl-k{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.vbl-k i{font-style:normal;font-size:26px;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--vbl-acc) 20%,transparent)}.vbl-k small{display:block;color:#A1A1AA;font-size:13px}.vbl-k b{font-size:19px;color:#fff}
+.vbl-foot{margin-top:18px;text-align:center;font-size:12.5px;color:#A1A1AA}.vbl-foot b{color:#F4F4F5;letter-spacing:.04em}
+.vbl-foot div{display:flex;gap:10px;justify-content:center;margin-top:8px}.vbl-foot a{width:40px;height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#A1A1AA;text-decoration:none}
+.vbl-card .vbb,.vbl-card>.row:has(a[href*="wa.me"]),.vbl-card>.credit,.vbl-card>div:has(>.vbfoot){display:none!important}
+.vbl-card .ubtn{background:#141417!important;border-color:#27272A!important;color:#F4F4F5!important}.vbl-card .ubtn *{color:inherit}
+.vbl-card .ubtn:hover{border-color:var(--vbl-acc)!important}
+.vbl-card>div:last-child:has(a[href*="wa.me"]){display:none!important}
+@media (max-width:1023px){.vbl-on{grid-template-columns:1fr}.vbl-show{display:none!important}}
+</style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><img src="assets/logo.png" alt="" width="723" height="220"><i></i><span>Cargando…</span></div>
@@ -56,5 +73,6 @@ html.rdy #splash{display:none}
 <script src="js/config.js?v=abd7367dd8"></script>
 <script src="js/pre.js?v=225aa2e9c3"></script>
 <script src="js/app.min.js?v=5fbee53410"></script>
+<script src="js/vb-login-skin.js?v=2766"></script>
 </body>
 </html>

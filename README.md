@@ -21,3 +21,6 @@ En el sistema real se conecta a la nube (Supabase), con ingreso por correo y cla
 `python3 tools/build.py` arma `index.html` desde `dev.html` y `js/` (necesita esbuild). `dev.html` abre la versión sin minificar.
 
 Desarrollado por **Vincular Business**.
+
+## V27.67 · Acceso del equipo con el diseño de Vincular Business (06/12/2026)
+- Pantalla dividida (tarjeta de ingreso + panel violeta con lo que hace el sistema) y pie de Vincular Business. No cambia cómo se entra. Archivo `js/vb-login-skin.js` (generado por `<AlmacenRAVE>/tools/demos/vb_login_skin.py ong index.html`).
