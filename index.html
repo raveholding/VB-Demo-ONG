@@ -67,7 +67,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 header .sp{flex:1}header .tit{font-size:16px}
 .campana{position:relative}.nb{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--no);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}.nb:empty{display:none}
-.dev{font-size:11.5px;color:var(--mut);padding:8px 6px 0}.dev b{color:var(--tx)}.reini{border-style:dashed;margin:6px 0 0}
+.dev{font-size:11.5px;color:var(--mut);padding:8px 6px 0;display:flex;align-items:center;justify-content:space-between}.dev a{text-decoration:none;font-size:18px}.dev b{color:var(--tx)}.reini{border-style:dashed;margin:6px 0 0}
 nav .g{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
 nav .g::after{content:"▾";font-size:10px}nav .g[aria-expanded=false]::after{content:"▸"}
 .pop{position:fixed;top:62px;right:18px;z-index:40;width:min(380px,calc(100vw - 24px));background:var(--s1);border:1px solid var(--ln);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.18);padding:12px;max-height:70vh;overflow:auto}
@@ -93,7 +93,7 @@ main{padding:24px 28px;width:100%}
     <a class="cta" href="#dispensar"><span style="font-size:18px">🌿</span>Dispensar POS<kbd>F1</kbd></a>
     <nav id="nav"></nav>
     <div class="yo"><span class="av" id="yoAv"></span><div><b id="yoN"></b><small id="yoR"></small></div><button class="btn ico" id="salir" title="Salir" aria-label="Salir"><svg class="ic"><use href="#i-salir"/></svg></button></div>
-    <p class="dev">Desarrollado por <b>Vincular Business</b></p>
+    <p class="dev"><span>Desarrollado por<br><b>Vincular Business</b></span><a href="https://wa.me/5493874484132?text=Hola%20Vincular%20Business%2C%20consulto%20por%20el%20sistema%20para%20ONG" target="_blank" rel="noopener noreferrer" title="Soporte por WhatsApp" aria-label="Soporte por WhatsApp">💬</a></p>
     <button class="btn sm reini" id="reini">Reiniciar demo</button>
   </aside>
   <div>
@@ -104,7 +104,7 @@ main{padding:24px 28px;width:100%}
       <button class="chip" id="busBtn" aria-label="Buscar"><svg class="ic" style="width:17px;height:17px"><use href="#i-buscar"/></svg><span class="hide-m">Buscar</span><kbd class="hide-m">Ctrl K</kbd></button>
       <a class="chip hide-m" href="#drive" id="chipDrive"><span class="dot"></span>Drive</a>
       <button class="chip campana" id="campana" aria-label="Avisos"><svg class="ic" style="width:17px;height:17px"><use href="#i-campana"/></svg><span class="nb" id="nb"></span></button>
-      <button class="chip" id="tema" aria-label="Cambiar tema"><svg class="ic" style="width:17px;height:17px"><use href="#i-luna"/></svg></button>
+      <a class="chip hide-m" href="#publico" title="Ver el menú público" aria-label="Ver el menú público">↗</a><button class="chip" id="tema" aria-label="Cambiar tema"><svg class="ic" style="width:17px;height:17px"><use href="#i-luna"/></svg></button>
     </header>
     <main id="view"></main>
   </div>
