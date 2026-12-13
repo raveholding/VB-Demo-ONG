@@ -116,6 +116,7 @@ main{padding:24px 28px;width:100%}
 </div>
 
 <style>
+#printTk{display:none}@media print{body.imprimiendo>*:not(#printTk){display:none!important}body.imprimiendo #printTk{display:block}body.imprimiendo #printTk .tk{max-width:72mm;margin:0;font:12px monospace;color:#000}@page{margin:4mm}}
 /* ---- componentes ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:12px;border:1px solid var(--ln);background:var(--s1);font-weight:700;font-size:14px;text-decoration:none;color:var(--tx);white-space:nowrap}
 .btn:hover{background:var(--s2)}.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}.btn.pri:hover{background:var(--actx)}
@@ -593,6 +594,8 @@ V.dispensar=()=>{const p=P(D.pac);const e=p?repEst(p):null,u=p?usadoMes(p.id):0;
     <div class="gap mt"><button class="btn sm" id="pausa" style="flex:1">${ic('pausa')}En pausa (${S.pausa.length})</button><button class="btn sm" data-mov="Ingreso" style="flex:1">${ic('mas')}Ingreso</button><button class="btn sm" data-mov="Egreso" style="flex:1">− Egreso</button></div>
     <div class="lst mt">${D.items.map((x,i)=>`<div class="it"><div class="tx"><b>${x.cant} ${x.unidad} · ${esc(x.nombre)}</b><small>${x.combo?esc(x.combo)+' · ':''}${$$m(x.aporte)}</small></div><button class="btn ico sm" data-del="${i}" aria-label="Quitar">${ic('x')}</button></div>`).join('')||'<p class="vacio">Tocá un producto. Las flores se pesan con la balanza o se eligen por combo.</p>'}</div>
     <div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:12px;display:grid;gap:8px">
+      <label class="f" style="font-size:12.5px">Indicación / posología<input class="in" id="dInd" value="${esc(D.indic||'')}" placeholder="Según indicación médica" autocomplete="off"></label>
+      <label class="f" style="font-size:12.5px">Observación<textarea class="in" id="dObs" rows="2" placeholder="Si el REPROCANN está en trámite o se supera el tope">${esc(D.obs||'')}</textarea></label>
       <small class="muted">Comprobante interno · ${esc(D.metodo)}</small>
       <div class="gap" style="justify-content:space-between"><span class="muted">Flores</span><b>${g} g</b></div>
       <div class="gap" style="justify-content:space-between"><span>Aporte total</span><b style="font-size:30px;letter-spacing:-.02em">${$$m(tot)}</b></div>
@@ -600,12 +603,12 @@ V.dispensar=()=>{const p=P(D.pac);const e=p?repEst(p):null,u=p?usadoMes(p.id):0;
 V.dispensar.after=()=>{const a=$('#abrirC');if(a)a.onclick=()=>abrirCaja();
   const ip=$('#idP');if(ip){ip.onclick=idPac;$('#idM').onclick=idManual}
   const sp=$('#sacarP');if(sp)sp.onclick=()=>{D.pac=null;render()};
-  $('#posQ').oninput=e=>{D.q=e.target.value;render();const i=$('#posQ');i.focus();i.setSelectionRange(D.q.length,D.q.length)};
+  $('#posQ').oninput=e=>{D.q=e.target.value;render();const i=$('#posQ');i.focus();i.setSelectionRange(D.q.length,D.q.length)};$('#posQ').onkeydown=e=>{if(e.key!=='Enter')return;const c=e.target.value.replace(/\s+/g,''),x=S.stock.find(y=>y.codigo&&y.codigo===c);if(x){e.preventDefault();D.q='';agregar(x.id)}};
   $$('[data-cat]').forEach(b=>b.onclick=()=>{D.cat=b.dataset.cat;render()});
   $$('[data-prod]').forEach(b=>b.onclick=()=>agregar(b.dataset.prod));
   $$('[data-del]').forEach(b=>b.onclick=()=>{D.items.splice(+b.dataset.del,1);render()});
   $$('[data-fk]').forEach(b=>b.onclick=()=>tecla(b.dataset.fk));
-  $('#pausa').onclick=pausa;$$('[data-mov]').forEach(b=>b.onclick=()=>movCaja(b.dataset.mov));$('#conf').onclick=confirmar};
+  $('#dInd').oninput=e=>{D.indic=e.target.value};$('#dObs').oninput=e=>{D.obs=e.target.value};$('#pausa').onclick=pausa;$$('[data-mov]').forEach(b=>b.onclick=()=>movCaja(b.dataset.mov));$('#conf').onclick=confirmar};
 function tecla(k){const f=FK.find(x=>x[0]===k);if(!f)return;
   if(f[2]==='m'){D.metodo=f[1];render();return}
   if(k==='F6')return reintegro();if(k==='F7'){D.items=[];render();toast('Operación borrada');return}
@@ -637,7 +640,7 @@ function reintegro(){const l=S.disp.filter(d=>!d.anulada&&(!D.pac||d.pac===D.pac
 async function confirmar(){const p=P(D.pac);if(!S.caja.abierta){toast('Abrí la caja para dispensar','alerta');return}
   const q=S.cfg.hFirma?await huella({tit:'Firma de la entrega',sub:'El paciente confirma lo que recibe.',grupo:'pac',sugerido:p.id}):p;if(!q)return;
   if(q.id!==p.id){toast('La huella no es de '+p.nombre,'alerta');return}
-  const d={id:uid('D'),nro:Math.max(0,...S.disp.map(x=>x.nro||0))+1,fecha:iso(hoy),hora:hora(),pac:p.id,items:D.items.map(x=>{const s=S.stock.find(y=>y.id===x.sid);return{sid:x.sid,nombre:x.nombre,cant:x.cant,unidad:x.unidad,aporte:x.aporte,lote:s.lote,gen:s.gen}}),por:S.yo||'E05',huella:!D.aut,metodo:D.metodo,aut:D.aut};
+  const d={id:uid('D'),nro:Math.max(0,...S.disp.map(x=>x.nro||0))+1,fecha:iso(hoy),hora:hora(),pac:p.id,items:D.items.map(x=>{const s=S.stock.find(y=>y.id===x.sid);return{sid:x.sid,nombre:x.nombre,cant:x.cant,unidad:x.unidad,aporte:x.aporte,lote:s.lote,gen:s.gen}}),por:S.yo||'E05',huella:!D.aut,metodo:D.metodo,aut:D.aut,indic:(D.indic||'').trim(),obs:(D.obs||'').trim()};
   d.items.forEach(x=>movStock(x.sid,-x.cant,'Dispensa','Dispensa n.º '+d.nro+' · '+p.nombre,d.por));S.disp.unshift(d);const tot=d.items.reduce((a,x)=>a+x.aporte,0);
   S.caja.movs.push({hora:d.hora,tipo:D.metodo==='Aporte pendiente'?'Pendiente':'Aporte',concepto:'Dispensa · '+p.nombre,importe:tot,met:D.metodo,por:d.por});
   log('Dispensa',`${p.nombre} · ${d.items.map(x=>x.cant+' '+x.unidad).join(' + ')} · ${$$m(tot)}`);guardar();
@@ -645,9 +648,19 @@ async function confirmar(){const p=P(D.pac);if(!S.caja.abierta){toast('Abrí la 
     <div class="tk"><b>${esc(S.cfg.ong)}</b><small>CUIT ${esc(S.cfg.cuit)} · Comprobante interno de dispensa</small><small>${fch(d.fecha)} ${d.hora}</small><hr>
     <p><b>${esc(p.nombre)}</b> · socio ${p.socio}<br>REPROCANN ${esc(p.rep.nro)}</p><hr>
     ${d.items.map(x=>`<div class="gap" style="justify-content:space-between"><span>${x.cant} ${x.unidad} ${esc(x.nombre)}</span><b>${$$m(x.aporte)}</b></div>`).join('')}<hr>
-    <div class="gap" style="justify-content:space-between"><span>Aporte · ${esc(d.metodo)}</span><b>${$$m(tot)}</b></div><small>Firmado con huella · Uso medicinal exclusivo del socio</small></div>
-    <button class="btn pri big mt" style="width:100%" data-x>Listo</button>`);
-  D.pac=null;D.items=[];D.aut=null;render()}
+    <div class="gap" style="justify-content:space-between"><span>Aporte · ${esc(d.metodo)}</span><b>${$$m(tot)}</b></div>${d.indic?`<hr><small>Indicación: ${esc(d.indic)}</small>`:''}<small>Firmado con huella · Uso medicinal exclusivo del socio</small></div>
+    <div class="g2 mt" style="gap:10px"><button class="btn big" id="tkPrint">🧾 Imprimir ticket (opcional)</button><button class="btn pri big" data-x>Listo</button></div>`);
+  $('#tkPrint').onclick=()=>imprimirTk($('#md .tk').outerHTML);
+  D.pac=null;D.items=[];D.aut=null;D.indic='';D.obs='';render()}
+const EAN_L=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],EAN_P=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
+const eanDv=b=>String((10-[...b].reduce((t,c,i)=>t+(+c)*(i%2?3:1),0)%10)%10);
+const eanNuevo=()=>{let c;do{const b='20'+String(Date.now()).slice(-6)+String(Math.floor(Math.random()*1e4)).padStart(4,'0');c=b+eanDv(b)}while(S.stock.some(x=>x.codigo===c));return c};
+function eanSvg(c){const inv=x=>x.replace(/./g,d=>d==='0'?'1':'0'),p=EAN_P[+c[0]];let b='101';for(let i=1;i<7;i++){const L=EAN_L[+c[i]];b+=p[i-1]==='L'?L:[...inv(L)].reverse().join('')}b+='01010';for(let i=7;i<13;i++)b+=inv(EAN_L[+c[i]]);b+='101';
+  return `<svg viewBox="0 0 113 62" width="100%" xmlns="http://www.w3.org/2000/svg" fill="#000">${[...b].map((v,i)=>v==='1'?`<rect x="${i+9}" y="0" width="1" height="50"/>`:'').join('')}<text x="56.5" y="60" font-size="9" text-anchor="middle" font-family="monospace">${c}</text></svg>`}
+function codigoLote(id){const s=S.stock.find(x=>x.id===id);if(!s)return;if(!s.codigo){s.codigo=eanNuevo();log('Código de barras',s.lote+' · '+s.codigo);guardar()}
+  imprimirTk(`<div class="tk" style="text-align:center"><b>${esc(s.nombre)}</b><small>${esc(s.lote)}</small>${eanSvg(s.codigo)}</div>`);render()}
+function imprimirTk(html){let z=$('#printTk');if(!z){z=document.createElement('div');z.id='printTk';document.body.appendChild(z)}z.innerHTML=html;document.body.classList.add('imprimiendo');
+  const fin=()=>{document.body.classList.remove('imprimiendo');z.innerHTML='';window.removeEventListener('afterprint',fin)};window.addEventListener('afterprint',fin);window.print();setTimeout(fin,60000);log('Ticket',`Dispensa impresa`);toast('Ticket enviado a la impresora')}
 
 /* ---------- Historia clínica ---------- */
 let hcPac=null,hcOk=false;
@@ -740,10 +753,10 @@ function trazGen(gid){const lotes=S.stock.filter(s=>s.gen===gid);const ids=new S
 let tabSt='lotes';
 V.stock=()=>{const tabs=`<div class="tabs">${[['lotes','Stock por lote'],['movs','Movimientos'],['ins','Insumos']].map(([k,t])=>`<button data-tst="${k}" class="${tabSt===k?'on':''}">${t}</button>`).join('')}</div>`;
   const top=`<div class="top"><div><h1>Trazabilidad y stock</h1><p>El stock de cada lote se calcula con sus movimientos: ingresos de cosecha, dispensas, mermas, reintegros y ajustes. Nada se edita ni se borra.</p></div>${tabSt==='lotes'?`<button class="btn" id="ajSt">Ajuste con motivo</button>`:''}</div>${tabs}`;
-  if(tabSt==='lotes')return top+`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Lote</th><th>Preparado</th><th>Quimiotipo</th><th>Ciclo · genética</th><th class="r">Stock</th><th>Análisis</th><th>Estado</th><th></th></tr></thead><tbody>${S.stock.map(s=>{const bajo=(s.unidad==='g'&&s.cant<150)||(s.unidad==='u'&&s.cant<10);return `<tr><td><b>${s.lote}</b></td><td>${esc(s.nombre)}</td><td>${esc(s.quimio||'')}</td><td>${s.ciclo||''} · ${esc(genDe(s.gen)?.nombre||'')}</td><td class="r"><b style="color:${bajo?'var(--wa)':'inherit'}">${s.cant} ${s.unidad}</b></td><td>${s.analisis?'<span class="bd ok">Cargado</span>':`<button class="btn sm" data-ana="${s.id}">Cargar</button>`}</td><td><span class="bd ${s.estado==='Disponible'?'ok':'wa'}">${s.estado}</span></td><td class="r"><button class="btn sm" data-trz="${s.lote}">Trazabilidad</button></td></tr>`}).join('')}</tbody></table></div></div>`;
+  if(tabSt==='lotes')return top+`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Lote</th><th>Preparado</th><th>Quimiotipo</th><th>Ciclo · genética</th><th class="r">Stock</th><th>Análisis</th><th>Código de barras</th><th>Estado</th><th></th></tr></thead><tbody>${S.stock.map(s=>{const bajo=(s.unidad==='g'&&s.cant<150)||(s.unidad==='u'&&s.cant<10);return `<tr><td><b>${s.lote}</b></td><td>${esc(s.nombre)}</td><td>${esc(s.quimio||'')}</td><td>${s.ciclo||''} · ${esc(genDe(s.gen)?.nombre||'')}</td><td class="r"><b style="color:${bajo?'var(--wa)':'inherit'}">${s.cant} ${s.unidad}</b></td><td>${s.analisis?'<span class="bd ok">Cargado</span>':`<button class="btn sm" data-ana="${s.id}">Cargar</button>`}</td><td style="white-space:nowrap">${s.codigo?`<small class="muted">${s.codigo}</small> `:''}<button class="btn sm" data-cod="${s.id}">🏷️ ${s.codigo?'Imprimir':'Generar'}</button></td><td><span class="bd ${s.estado==='Disponible'?'ok':'wa'}">${s.estado}</span></td><td class="r"><button class="btn sm" data-trz="${s.lote}">Trazabilidad</button></td></tr>`}).join('')}</tbody></table></div></div>`;
   if(tabSt==='movs')return top+`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Lote</th><th>Movimiento</th><th class="r">Cantidad</th><th>Referencia o motivo</th><th>Usuario</th></tr></thead><tbody>${S.movs.slice().reverse().slice(0,120).map(m=>{const s=S.stock.find(x=>x.id===m.sid);return `<tr><td>${fcc(m.fecha)} ${m.hora}</td><td><b>${m.lote}</b></td><td><span class="bd ${m.cant>0?'ok':m.tipo==='Merma'?'no':''}">${m.tipo}</span></td><td class="r">${m.cant>0?'+':''}${m.cant} ${s?.unidad||''}</td><td>${esc(m.ref)}</td><td>${esc(E(m.por)?.nombre||'')}</td></tr>`}).join('')}</tbody></table></div></div>`;
   return top+`<div class="card"><div class="hd"><h2>Insumos</h2><button class="btn sm" id="nIn">${ic('mas')}Movimiento</button></div><div class="scroll"><table class="stack"><thead><tr><th>Insumo</th><th class="r">Stock</th><th class="r">Mínimo</th><th>Estado</th></tr></thead><tbody>${S.insumos.map(i=>`<tr><td><b>${esc(i.n)}</b></td><td class="r">${i.cant} ${i.u}</td><td class="r">${i.min}</td><td>${i.cant<i.min?'<span class="bd wa">Reponer</span>':'<span class="bd ok">Bien</span>'}</td></tr>`).join('')}</tbody></table></div></div>`};
-V.stock.after=()=>{$$('[data-tst]').forEach(b=>b.onclick=()=>{tabSt=b.dataset.tst;render()});$$('[data-trz]').forEach(b=>b.onclick=()=>{trzLote=b.dataset.trz;tabCu='traz';location.hash='cultivo'});
+V.stock.after=()=>{$$('[data-tst]').forEach(b=>b.onclick=()=>{tabSt=b.dataset.tst;render()});$$('[data-cod]').forEach(b=>b.onclick=()=>codigoLote(b.dataset.cod));$$('[data-trz]').forEach(b=>b.onclick=()=>{trzLote=b.dataset.trz;tabCu='traz';location.hash='cultivo'});
   $$('[data-ana]').forEach(b=>b.onclick=async()=>{const s=S.stock.find(x=>x.id===b.dataset.ana);const q=await huella({tit:'Análisis de laboratorio · '+s.lote,grupo:'eq',sugerido:S.yo});if(!q)return;s.analisis=true;s.estado='Disponible';S.docs.unshift({id:uid('F'),mod:'cultivo',tit:'Análisis de laboratorio · '+s.lote,fecha:iso(hoy),pac:null,tipo:'PDF',ver:1,por:q.id,hash:hx()});log('Análisis cargado',s.lote);guardar();toast('Lote '+s.lote+' disponible para dispensar');render()});
   const aj=$('#ajSt');if(aj)aj.onclick=()=>{modal(`${mh('Ajuste de stock')}<form id="fAj" style="display:grid;gap:12px"><label class="f">Lote<select class="in" name="sid">${S.stock.map(s=>`<option value="${s.id}">${s.lote} · ${esc(s.nombre)} · ${s.cant} ${s.unidad}</option>`).join('')}</select></label><div class="fila"><label class="f">Cantidad (+ o −)<input class="in" type="number" step="0.1" name="c" required></label><label class="f">Motivo<input class="in" name="m" required placeholder="Recuento físico…"></label></div><button class="btn pri big">${ic('huella')}Ajustar con huella</button></form>`);
     $('#fAj').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const q=await huella({tit:'Ajuste de stock',grupo:'eq',sugerido:S.yo});if(!q)return;movStock(f.sid,+f.c,'Ajuste',f.m,q.id);log('Ajuste de stock',S.stock.find(s=>s.id===f.sid).lote+' · '+f.c+' · '+f.m);guardar();toast('Ajuste registrado');render()}};
