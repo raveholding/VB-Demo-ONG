@@ -63,7 +63,7 @@ nav a .em{width:22px;text-align:center;font-size:17px;line-height:1}nav a .n{mar
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 24px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
 .bus{flex:1;max-width:460px;display:flex;align-items:center;gap:8px;background:var(--s1);border:1px solid var(--ln);border-radius:12px;padding:0 12px;height:42px;color:var(--mut)}
 .bus input{border:0;outline:0;background:none;flex:1;height:100%;font-size:15px;color:var(--tx)}
-.chip{text-decoration:none;color:var(--tx);display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--s1);font-size:13px;font-weight:700;white-space:nowrap}
+.hu-top{background:var(--ac)!important;color:#fff!important;border-color:var(--ac)!important;font-weight:800}.hu-top kbd{background:rgba(255,255,255,.2);color:#fff;border:0}.chip{text-decoration:none;color:var(--tx);display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--ln);background:var(--s1);font-size:13px;font-weight:700;white-space:nowrap}
 .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
 header .sp{flex:1}header .tit{font-size:16px}
 .campana{position:relative}.nb{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--no);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}.nb:empty{display:none}
@@ -99,6 +99,7 @@ main{padding:24px 28px;width:100%}
       <button class="btn ico" id="menuBtn" aria-label="Menú"><svg class="ic"><use href="#i-menu"/></svg></button>
       <b class="tit" id="topOng">Asociación Civil Raíz</b><span class="bd ac hide-m">Demo de evaluación</span>
       <span class="sp"></span>
+      <button class="chip hu-top" id="huTop" title="Identificar paciente con huella (F8)" aria-label="Identificar paciente con huella (F8)"><svg class="ic" style="width:17px;height:17px"><use href="#i-huella"/></svg><span class="hide-m">Huella</span><kbd class="hide-m">F8</kbd></button>
       <button class="chip" id="busBtn" aria-label="Buscar"><svg class="ic" style="width:17px;height:17px"><use href="#i-buscar"/></svg><span class="hide-m">Buscar</span><kbd class="hide-m">Ctrl K</kbd></button>
       <a class="chip hide-m" href="#drive" id="chipDrive"><span class="dot"></span>Drive</a>
       <button class="chip campana" id="campana" aria-label="Avisos"><svg class="ic" style="width:17px;height:17px"><use href="#i-campana"/></svg><span class="nb" id="nb"></span></button>
@@ -574,14 +575,16 @@ V.dispensar=()=>{const p=P(D.pac);const e=p?repEst(p):null,u=p?usadoMes(p.id):0;
   const L=masDisp().filter(s=>s.estado==='Disponible'&&(D.cat==='todos'||catDe(s)===D.cat)&&s.nombre.toLowerCase().includes(D.q.toLowerCase()));
   return `<style>.fk{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:14px}.fk button{border:1px solid var(--ln);background:var(--s1);border-radius:12px;padding:8px 4px;font-weight:800;font-size:12.5px;line-height:1.2;min-height:56px}.fk button small{display:block;font-size:11px;color:var(--mut)}
   .fk button.sel{outline:3px solid var(--tx);outline-offset:-3px}.fk button.c{background:var(--ac);color:#fff;border-color:var(--ac)}.fk button.c small{color:rgba(255,255,255,.85)}
-  @media(max-width:1100px){.fk{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:560px){.fk{display:flex;overflow-x:auto;padding-bottom:4px}.fk button{flex:0 0 96px}}
+  @media(max-width:1400px){.fk{grid-template-columns:repeat(6,minmax(0,1fr))}}.fk button{overflow-wrap:anywhere;hyphens:auto}.fk button.fkh{background:var(--acs);border-color:var(--ac);color:var(--actx)}.fk button.fkh .ic{width:16px;height:16px;display:block;margin:0 auto 2px}
+  .pos-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pos-h .btn{justify-content:center;white-space:nowrap;min-width:0}
+  @media(max-width:1020px){.pos>.card:last-child{order:-1;position:static!important}}@media(max-width:560px){.fk{display:flex;overflow-x:auto;padding-bottom:4px}.fk button{flex:0 0 96px}}
   .pos{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(320px,1fr);gap:16px;align-items:start}@media(max-width:1020px){.pos{grid-template-columns:1fr}}
   .tiles2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.pt{border:1px solid var(--ln);border-radius:14px;background:var(--s1);padding:10px;text-align:left;display:grid;gap:6px}
   .pt .im{height:64px;border-radius:10px;display:grid;place-items:center;background:var(--acs);color:var(--ac)}.pt .im .ic{width:30px;height:30px}.pt b{font-size:13px;line-height:1.25}.pt span{font-weight:800}.pt small{color:var(--mut);font-size:11.5px}
   .pt:disabled{opacity:.5}</style>
   ${!S.caja.abierta?`<div class="alerta" style="margin-bottom:14px">${ic('alerta')}<div style="flex:1">La caja está cerrada. Abrila para registrar los aportes de las dispensas.</div><button class="btn sm pri" id="abrirC">Abrir caja</button></div>`:''}
   <p class="muted" style="margin-bottom:12px">Identificá al paciente con la huella (F8), cargá los productos y confirmá con F12. Cada tecla de función está impresa en su botón.</p>
-  <div class="fk">${FK.map(([k,t,c])=>`<button data-fk="${k}" class="${c==='c'?'c':''} ${c==='m'&&D.metodo===t?'sel':''}">${t}<small>${k}</small></button>`).join('')}</div>
+  <div class="fk">${FK.map(([k,t,c])=>`<button data-fk="${k}" title="${t} (${k})" class="${c==='c'?'c':''} ${c==='m'&&D.metodo===t?'sel':''} ${k==='F8'?'fkh':''}">${k==='F8'?ic('huella'):''}${({'Transferencia / QR':'Transf. / QR','Aporte pendiente':'Pendiente','Borrar op.':'Borrar'})[t]||t}<small>${k}</small></button>`).join('')}</div>
   <div class="pos"><div class="card"><div class="gap"><input class="in" id="posQ" placeholder="Buscar producto por nombre o lote (F11)" value="${esc(D.q)}" style="flex:1"></div>
     <div class="chips"><span>Impresora: vista previa</span><span class="ok">Lector de huella: conectado</span><span class="ok">Balanza: lista</span></div>
     <div class="tabs" style="margin-bottom:10px">${CATS.map(([k,t])=>`<button data-cat="${k}" class="${D.cat===k?'on':''}">${t}</button>`).join('')}</div>
@@ -592,7 +595,7 @@ V.dispensar=()=>{const p=P(D.pac);const e=p?repEst(p):null,u=p?usadoMes(p.id):0;
       <div class="chips"><span class="${e.c==='ok'?'ok':''}" style="${e.c==='no'?'background:var(--nos);color:var(--no)':e.c==='wa'?'background:var(--was);color:var(--wa)':''}">REPROCANN: ${e.t}</span><span style="${u+g>p.cupo?'background:var(--nos);color:var(--no)':''}" class="${u+g<=p.cupo?'ok':''}">Cupo: ${u+g} de ${p.cupo} g</span><span class="${p.consentimiento?'ok':''}">${p.consentimiento?'Consentimiento firmado':'Falta consentimiento'}</span>${p.cuota<iso(hoy).slice(0,7)?'<span style="background:var(--was);color:var(--wa)">Cuota social pendiente</span>':''}</div>
       ${bloq?`<p class="alerta no">${ic('alerta')}REPROCANN vencido el ${fch(p.rep.vence)}: no se puede dispensar.</p>`:''}`
     :`<button class="btn pri big" style="width:100%" id="idP">${ic('huella')}Identificar paciente con huella <kbd style="background:rgba(255,255,255,.22);color:#fff;border:0">F8</kbd></button><button class="btn sm mt" id="idM" style="width:100%">Buscar sin huella (con autorización)</button>`}
-    <div class="gap mt"><button class="btn sm" id="pausa" style="flex:1" title="Alt + E pausa · Alt + R retoma">${ic('pausa')}En pausa (${S.pausa.length})</button><button class="btn sm" data-calc style="flex:1" title="Alt + C">🧮 Calculadora</button><button class="btn sm" data-mov="Ingreso" style="flex:1">${ic('mas')}Ingreso</button><button class="btn sm" data-mov="Egreso" style="flex:1">− Egreso</button></div>
+    <div class="pos-h mt"><button class="btn sm" id="pausa" title="Alt + E pausa · Alt + R retoma">${ic('pausa')}En pausa (${S.pausa.length})</button><button class="btn sm" data-calc title="Alt + C">🧮 Calculadora</button><button class="btn sm" data-mov="Ingreso">${ic('mas')}Ingreso</button><button class="btn sm" data-mov="Egreso">− Egreso</button></div>
     <div class="lst mt">${D.items.map((x,i)=>`<div class="it"><div class="tx"><b>${x.cant} ${x.unidad} · ${esc(x.nombre)}</b><small>${x.combo?esc(x.combo)+' · ':''}${$$m(x.aporte)}</small></div><button class="btn ico sm" data-del="${i}" aria-label="Quitar">${ic('x')}</button></div>`).join('')||'<p class="vacio">Tocá un producto. Las flores se pesan con la balanza o se eligen por combo.</p>'}</div>
     <div style="border-top:1px solid var(--ln);margin-top:8px;padding-top:12px;display:grid;gap:8px">
       <label class="f" style="font-size:12.5px">Indicación / posología<input class="in" id="dInd" value="${esc(D.indic||'')}" placeholder="Según indicación médica" autocomplete="off"></label>
@@ -1101,7 +1104,7 @@ function buscar(){const pant=SECS.flatMap(([,it])=>it).filter(([k])=>modOn(k)&&p
     $('#br').innerHTML=[...ps.map(p=>`<div class="it clic" data-bp="${p.id}"><span class="av">${ini(p.nombre)}</span><div class="tx"><b>${esc(p.nombre)}</b><small>Paciente · socio ${p.socio} · DNI ${p.dni}</small></div></div>`),...pr.map(s=>`<a class="it clic" href="#stock" style="text-decoration:none;color:inherit"><span class="av" style="border-radius:10px">${ic('caja')}</span><div class="tx"><b>${esc(s.nombre)}</b><small>Producto · lote ${s.lote} · ${s.cant} ${s.unidad}</small></div></a>`),...sc.map(([k,t,i])=>`<a class="it clic" href="#${k}" style="text-decoration:none;color:inherit"><span class="av" style="border-radius:10px">${i}</span><div class="tx"><b>${t}</b><small>Pantalla</small></div></a>`)].join('')||'<p class="vacio">Sin resultados.</p>';
     $$('#br [data-bp]').forEach(x=>x.onclick=()=>{tabPac='datos';fichaPac(x.dataset.bp)});$$('#br a').forEach(a=>a.addEventListener('click',cerrar))};
   pinta();$('#bq').oninput=pinta}
-$('#busBtn').onclick=buscar;
+$('#busBtn').onclick=buscar;$('#huTop').onclick=()=>{if(!puede('dispensar'))return toast('No tenés permiso para dispensar','alerta');if(location.hash!=='#dispensar')location.hash='dispensar';setTimeout(()=>{if(!D.pac)idPac();else toast('Ya hay un paciente en la dispensa')},250)};
 document.addEventListener('keydown',e=>{if($('#app').hidden)return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();buscar();return}
   if(e.key==='Escape'&&!$('#md').hidden){cerrar();return}
@@ -1126,7 +1129,7 @@ const CM={acts:{},toast:t=>{try{const e=document.getElementById('toast');if(e){e
 const KEY='vb.calc.v1',IVA=1.21,DEN=[20000,10000,2000,1000,500,200,100];
 const CSS=`
 .vbk-btn{margin-left:auto;display:inline-flex;align-items:center;gap:.45rem;min-height:40px;padding:.3rem .8rem;border-radius:12px;border:1px solid var(--ln,#E5E0D8);background:var(--s1,#fff);color:var(--tx,#1E242B);font-weight:600;font-size:.9rem;cursor:pointer;align-self:center;white-space:nowrap}
-.vbk-btn:hover,.vbk-btn.on{border-color:var(--ac,#C8963E);background:var(--selbg,rgba(200,150,62,.1))}
+.vbk-btn:hover,.vbk-btn.on{border-color:var(--ac,#C8963E);background:var(--selbg,color-mix(in srgb,var(--ac,#C8963E) 10%,transparent))}
 .vbk-btn svg{width:18px;height:18px;flex:none}
 .vbk-btn kbd,.vbk kbd{font:600 .7rem/1 ui-monospace,Menlo,Consolas,monospace;padding:.18rem .4rem;border-radius:6px;border:1px solid var(--ln,#E5E0D8);background:var(--s2,#FAF9F6);color:var(--mut,#7a7468)}
 .vbk{position:fixed;z-index:50;width:min(320px,94vw);background:var(--s1,#fff);color:var(--tx,#1E242B);border:1px solid var(--ln,#E5E0D8);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.28),0 4px 14px rgba(0,0,0,.12);font-family:inherit;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -1144,35 +1147,35 @@ const CSS=`
 .vbk-pane[hidden]{display:none}
 .vbk-disp{border:1px solid var(--ln,#E5E0D8);border-radius:12px;padding:.5rem .7rem;background:var(--s2,#FAF9F6);margin-bottom:.55rem;position:relative}
 .vbk-top{display:flex;align-items:center;justify-content:space-between;min-height:24px;font-size:.74rem;color:var(--mut,#7a7468)}
-.vbk-mem{font-weight:700;color:#B47B2B}
+.vbk-mem{font-weight:700;color:var(--actx,var(--ac-d,var(--ac,#B47B2B)))}
 .vbk-hbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.25rem;padding:.15rem .45rem;border-radius:8px;font-weight:600}
 .vbk-hbtn:hover,.vbk-hbtn[aria-expanded=true]{background:rgba(127,127,127,.16)}
 .vbk-expr{min-height:1.3rem;text-align:right;font-size:.95rem;color:var(--mut,#7a7468);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl}
 .vbk-expr span{direction:ltr;unicode-bidi:plaintext}
 .vbk-row{display:flex;align-items:center;gap:.4rem}
-.vbk-tot{flex:1;text-align:right;font-family:Georgia,serif;font-size:1.7rem;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vbk-tot{flex:1;text-align:right;font-family:inherit;font-size:1.7rem;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbk-tot.err{font-size:1rem;color:#c0392b;font-family:inherit}
 .vbk-cp{all:unset;cursor:pointer;flex:none;min-width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;border:1px solid var(--ln,#E5E0D8);background:var(--s1,#fff);font-size:.9rem;padding:0 .35rem}
 .vbk-cp:hover{border-color:var(--ac,#C8963E)}.vbk-cp.ok{color:#2c8f55;border-color:rgba(46,160,90,.6)}
 .vbk-hist{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:2;max-height:210px;overflow:auto;border:1px solid var(--ln,#E5E0D8);border-radius:12px;background:var(--s1,#fff);box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .vbk-hist[hidden]{display:none}
 .vbk-hist button{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;padding:.45rem .7rem;border-bottom:1px solid var(--ln,#E5E0D8)}
-.vbk-hist button:last-child{border-bottom:0}.vbk-hist button:hover{background:var(--selbg,rgba(200,150,62,.1))}
+.vbk-hist button:last-child{border-bottom:0}.vbk-hist button:hover{background:var(--selbg,color-mix(in srgb,var(--ac,#C8963E) 10%,transparent))}
 .vbk-hist small{display:block;color:var(--mut,#7a7468);font-size:.74rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vbk-hist b{display:block;text-align:right;font-size:.95rem}
 .vbk-hist p{margin:0;padding:.7rem;font-size:.82rem;color:var(--mut,#7a7468);text-align:center}
 .vbk-fn{display:grid;grid-template-columns:repeat(6,1fr);gap:.3rem;margin-bottom:.35rem}
 .vbk-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem}
 .vbk-k{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:11px;border:1px solid var(--ln,#E5E0D8);background:var(--s1,#fff);font-weight:600;font-size:1.02rem;transition:background .1s,transform .05s}
-.vbk-k:hover{background:var(--selbg,rgba(200,150,62,.12))}.vbk-k:active{transform:scale(.96)}
+.vbk-k:hover{background:var(--selbg,color-mix(in srgb,var(--ac,#C8963E) 12%,transparent))}.vbk-k:active{transform:scale(.96)}
 .vbk-k:focus-visible,.vbk-tab:focus-visible,.vbk-x:focus-visible,.vbk-cp:focus-visible,.vbk-hbtn:focus-visible,.vbk-btn:focus-visible{outline:2px solid var(--ac,#C8963E);outline-offset:1px}
 .vbk-k.f{min-height:34px;font-size:.74rem;background:var(--s2,#FAF9F6);color:var(--tx,#1E242B)}
-.vbk-k.op{background:var(--s2,#FAF9F6);color:#B47B2B;font-size:1.15rem}
+.vbk-k.op{background:var(--s2,#FAF9F6);color:var(--actx,var(--ac-d,var(--ac,#B47B2B)));font-size:1.15rem}
 .vbk-k.ac{color:#c0392b}
-.vbk-k.eq{background:#C8963E;border-color:#C8963E;color:#fff;font-size:1.2rem}.vbk-k.eq:hover{background:#B47B2B;border-color:#B47B2B}
+.vbk-k.eq{background:var(--ac,#C8963E);border-color:var(--ac,#C8963E);color:var(--ac-ink,#fff);font-size:1.2rem}.vbk-k.eq:hover{background:var(--ac,#B47B2B);filter:brightness(.92);border-color:var(--ac,#B47B2B)}
 .vbk-sum{display:flex;align-items:center;gap:.4rem;border:1px solid var(--ln,#E5E0D8);border-radius:12px;padding:.6rem .7rem;background:var(--s2,#FAF9F6);margin-bottom:.6rem}
 .vbk-sum div{flex:1}.vbk-sum small{display:block;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--mut,#7a7468);font-weight:600}
-.vbk-sum b{display:block;font-family:Georgia,serif;font-size:1.5rem;line-height:1.25}
+.vbk-sum b{display:block;font-family:inherit;font-size:1.5rem;line-height:1.25}
 .vbk-mini{all:unset;cursor:pointer;padding:.35rem .6rem;border-radius:9px;border:1px solid var(--ln,#E5E0D8);background:var(--s1,#fff);font-size:.8rem;font-weight:600}
 .vbk-mini:hover{border-color:var(--ac,#C8963E)}
 .vbk-den{display:grid;grid-template-columns:78px 1fr 92px;gap:.5rem;align-items:center;padding:.22rem 0}
@@ -1181,11 +1184,11 @@ const CSS=`
 .vbk-den input:focus,.vbk-f input:focus{outline:2px solid var(--ac,#C8963E);outline-offset:0;border-color:var(--ac,#C8963E)}
 .vbk-den output{text-align:right;font-size:.88rem;color:var(--mut,#7a7468);white-space:nowrap}.vbk-den output.on{color:var(--tx,#1E242B);font-weight:700}
 .vbk-f{margin-bottom:.6rem}.vbk-f label{display:block;font-size:.8rem;font-weight:600;margin-bottom:.2rem;color:var(--mut,#7a7468)}
-.vbk-q{display:flex;gap:.35rem;margin-top:.4rem}.vbk-q .vbk-mini{flex:1;text-align:center}.vbk-q .vbk-mini.on{background:#C8963E;border-color:#C8963E;color:#fff}
+.vbk-q{display:flex;gap:.35rem;margin-top:.4rem}.vbk-q .vbk-mini{flex:1;text-align:center}.vbk-q .vbk-mini.on{background:var(--ac,#C8963E);border-color:var(--ac,#C8963E);color:var(--ac-ink,#fff)}
 .vbk-res{border:1px solid var(--ln,#E5E0D8);border-radius:12px;padding:.7rem;background:var(--s2,#FAF9F6)}
 .vbk-res .l{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.15rem 0;font-size:.9rem}
 .vbk-res .g{color:#1a8f5a;font-weight:700}
-.vbk-res .p{font-family:Georgia,serif;font-size:1.5rem;font-weight:700}
+.vbk-res .p{font-family:inherit;font-size:1.5rem;font-weight:700}
 .vbk-hint{font-size:.74rem;color:var(--mut,#7a7468);margin:.45rem 0 0;text-align:center}
 @media(max-width:560px){.vbk{width:min(340px,96vw)}.vbk-k{min-height:46px}.vbk-btn kbd{display:none}}
 `;
