@@ -22,5 +22,12 @@ En el sistema real se conecta a la nube (Supabase), con ingreso por correo y cla
 
 Desarrollado por **Vincular Business**.
 
+## Novedades (2026-12-19) · Venta de otros rubros (parafernalia)
+Igual que en Cannabismática (en `index.html`, que es la demo publicada):
+- **Trazabilidad y stock → «Venta de otros rubros»**: rubros de venta (viene **Parafernalia** con 3 productos rotulados «(ejemplo)») y productos con precio, stock, mínimo y código de barras; ingreso/egreso de stock y ventas del día.
+- **Dispensar**: pestaña 🛍️ Parafernalia y tarjetas de productos. Se venden como cualquier producto de mostrador: **no piden paciente**, descuentan stock y entran a **la misma caja** (movimiento «Venta» con su rubro). F12 «Cobrar venta» con medio y vuelto; ticket opcional. Con cannabis + productos, F12 dispensa (con paciente y huella) y cobra la venta en la misma operación.
+- **Caja**: «Anular venta» (con huella; devuelve el stock y registra el egreso). **Arqueo y cierre con totales por rubro** (🌿 Dispensa · 🛍️ Parafernalia · otros ingresos), guardados en el historial y en el **ticket del cierre**.
+- Prueba: `t/e2e_venta_rubros_1219.py` (31 controles). Nota: la versión modular (`dev.html` + `js/`) es anterior y no es la publicada; no se tocó ni se volvió a armar (`tools/build.py` reemplazaría la demo publicada).
+
 ## V27.67 · Acceso del equipo con el diseño de Vincular Business (06/12/2026)
 - Pantalla dividida (tarjeta de ingreso + panel violeta con lo que hace el sistema) y pie de Vincular Business. No cambia cómo se entra. Archivo `js/vb-login-skin.js` (generado por `<AlmacenRAVE>/tools/demos/vb_login_skin.py ong index.html`).
