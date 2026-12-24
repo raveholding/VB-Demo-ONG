@@ -32,3 +32,6 @@ Igual que en Cannabismática (en `index.html`, que es la demo publicada):
 
 ## V27.67 · Acceso del equipo con el diseño de Vincular Business (06/12/2026)
 - Pantalla dividida (tarjeta de ingreso + panel violeta con lo que hace el sistema) y pie de Vincular Business. No cambia cómo se entra. Archivo `js/vb-login-skin.js` (generado por `<AlmacenRAVE>/tools/demos/vb_login_skin.py ong index.html`).
+
+## Mejoras de Vincular Business (24/12/2026)
+Barra superior con los mismos íconos que las demás demos, menú lateral que se pliega (botón «Dejar fijo») y asistente con voz (✨). Archivo `js/vb-mejoras.js`; se pone en `index.html` con `python3 tools/vb-mejoras.py`. Es una capa: no cambia dispensas, caja ni datos.
