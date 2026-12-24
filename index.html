@@ -1270,6 +1270,17 @@ side.addEventListener('click',e=>{if(e.pointerType!=='touch'||innerWidth<=900||f
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!side.contains(e.target))ab(false);},true);
 if(S.yo)pintaNav(location.hash.slice(1)||'inicio');else menu();
 
+/* ---------- regla de Vincular Business: al marcar un artículo se pasa SIEMPRE a la cantidad ----------
+   Flores: ya pregunta combo o gramos. El resto: «¿Cuántas unidades?» con el número listo para escribir; Enter vuelve al buscador.
+   Si llega un código del lector sobre la cantidad, queda como estaba y se agrega ese código. */
+function pideCant(x,tope,unit){const vuelve=()=>{cerrar();render();setTimeout(()=>{const q=$('#posQ');if(q&&innerWidth>900)q.focus()},40)};
+ modal(`${mh('¿Cuántas unidades?')}<form id="fPQ" style="display:grid;gap:12px"><label class="f">${esc(x.nombre)} · quedan ${tope}<input class="in" name="v" inputmode="numeric" autocomplete="off" value="${x.cant}" style="font-size:24px;font-weight:800;text-align:center"></label><button class="btn pri big">Listo</button></form>`);
+ const f=$('#fPQ'),i=f.querySelector('input');setTimeout(()=>{i.focus();i.select()},45);
+ f.onsubmit=e=>{e.preventDefault();const v=i.value.replace(/\s+/g,'');if(/^\d{6,}$/.test(v)){cerrar();const s=S.stock.find(y=>y.codigo===v),p=S.vprod.find(y=>y.activo&&y.codigo===v);if(s)agregar(s.id);else if(p)agregarV(p.id);else{toast('No encontré el código '+v,'alerta');vuelve()}return}
+  const n=Math.round(+v.replace(',','.'));if(!(n>0))return toast('Escribí una cantidad mayor que cero','alerta');if(n>tope)return toast('No alcanza el stock: quedan '+tope,'alerta');x.cant=n;x.aporte=Math.round(n*unit);if(x.combo)x.combo='';vuelve()}}
+{const _a=agregar;agregar=function(sid){const n=D.items.length;_a.apply(this,arguments);const s=S.stock.find(y=>y.id===sid),x=D.items[D.items.length-1];if(s&&s.tipo!=='flor'&&D.items.length>n&&x.sid===sid){const o=D.items.slice(0,-1).filter(y=>y.sid===sid).reduce((a,y)=>a+y.cant,0);pideCant(x,Math.max(0,s.cant-o),s.aporte)}};
+ const _v=agregarV;agregarV=function(vid){const b=D.items.find(y=>y.vid===vid),c=b?b.cant:0;_v.apply(this,arguments);const x=D.items.find(y=>y.vid===vid),p=VP(vid);if(x&&p&&x.cant>c)pideCant(x,p.cant,p.precio)}}
+
 /* ---------- 3) asistente ---------- */
 const N=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%+ ]/g,' ').replace(/\s+/g,' ').trim();
 const cn=n=>Number(n||0).toLocaleString('es-AR',{maximumFractionDigits:2}),un=u=>u==='g'?'Gr.':u==='u'?'Und.':u;
