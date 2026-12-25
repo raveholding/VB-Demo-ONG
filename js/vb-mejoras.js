@@ -1,6 +1,6 @@
 /* Sistema VB ONG · Mejoras de Vincular Business (24/12/2026), iguales a las del resto de las demos:
    1) barra superior con los mismos botones e íconos · 2) menú lateral que se pliega solo o queda fijo · 3) asistente con voz.
-   Es una capa: no cambia dispensas, caja, pacientes ni datos. El asistente sólo LEE y respeta los permisos de cada usuario;
+   Es una capa: no cambia dispensas, caja, pacientes ni datos. El asistente respeta los permisos de cada usuario y sólo cambia aportes y precios, con confirmación;
    no muestra historias clínicas ni da indicaciones médicas. Las respuestas se arman en el equipo. Si se usa el micrófono, el audio lo convierte en texto el servicio de voz del navegador. */
 (function(){
 if(window.__vbMej)return;window.__vbMej=1;
@@ -106,7 +106,7 @@ function mejor(L,q,txt){const w=pal(q);if(!w.length)return[];const r=L.map(x=>{c
 function responde(t){const q=N(t);const R=(m,go,b)=>({m,go,b});if(!q)return R('Decime qué necesitás.');
  if(/\b(dosis|dosificar|gotas|recet|diagnostic|sintoma|contraindic|interaccion|efecto|embaraz|tomar|recomend\w+ (para|si)|sirve para|cura)\b/.test(q)||/\bque (cepa|aceite|flor)\b.*\b(para|dolor|dormir)\b/.test(q))return R('Eso lo tiene que responder el equipo médico. No doy indicaciones de tratamiento ni de dosis.',puede('hc')&&'hc','Ir a Historia clínica');
  if(/historia clinica|patologia|enfermedad/.test(q)&&!/\b(abri|abrir|ir a|anda)\b/.test(q))return R('Los datos de salud no se muestran acá. Se ven en Historia clínica, con el permiso y la huella que corresponden.',puede('hc')&&'hc','Ir a Historia clínica');
- if(/\b(ayuda|que podes|que sabes|que puedo)\b/.test(q))return R('Podés preguntarme, por ejemplo:\n• ¿Cuánto se dispensó hoy?\n• ¿Cómo está la caja?\n• ¿Cuánto queda de índica?\n• ¿Quién tiene el REPROCANN vencido?\n• ¿Quién está trabajando?\n• Abrir pacientes');
+ if(/\b(ayuda|que podes|que sabes|que puedo)\b/.test(q))return R('Podés preguntarme, por ejemplo:\n• ¿Cuánto se dispensó hoy?\n• ¿Cómo está la caja?\n• ¿Cuánto queda de índica?\n• ¿Quién tiene el REPROCANN vencido?\n• ¿Quién está trabajando?\n• Abrir pacientes\n• Cambiá el aporte de la índica a 4000\n• ¿Qué hay pendiente?');
  if(/^(abri|abrir|abrime|ir a|anda a|llevame a|mostrame|entrar a)\b/.test(q)){const k=q.replace(/^(abri|abrir|abrime|ir a|anda a|llevame a|mostrame|entrar a)\s*(la|el|los|las|a)?\s*/,'');const P0=[['dispensar','Dispensar'],...SECS.flatMap(x=>x[1])].filter(([x])=>modOn(x));const s=P0.find(([x,n])=>N(n)===k)||P0.find(([x,n])=>k&&(N(n).includes(k)||N(n).split(' ').some(w=>w.length>3&&k.includes(w))||x===k));
   if(s){if(!puede(s[0]))return R(NOP);location.hash=s[0];return R('Listo, abrí '+s[1]+'.')}}
  if(/reprocann|vencid|por vencer/.test(q)){if(!puede('reprocann'))return R(NOP);const uno=/\bde\b/.test(q)?mejor(S.pac,q.replace(/vencid\w*|por vencer|vence/g,''),p=>p.nombre):[];if(uno.length===1){const e=repEst(uno[0]);return R(`REPROCANN de ${uno[0].nombre}: ${e.t}${uno[0].rep.vence&&!uno[0].rep.tramite?' (vence el '+fch(uno[0].rep.vence)+')':''}.`,'reprocann','Ver REPROCANN')}
@@ -125,23 +125,31 @@ function responde(t){const q=N(t);const R=(m,go,b)=>({m,go,b});if(!q)return R('D
  if(vePr){const L=[...S.stock.map(s=>({n:s.nombre,l:s.lote,c:s.cant,u:un(s.unidad),p:s.aporte,a:1})),...S.vprod.filter(x=>x.activo).map(x=>({n:x.n,l:'',c:x.cant,u:'Und.',p:x.precio}))],f=mejor(L,q,x=>x.n+' '+x.l);if(f.length)return R(lista(f,x=>`${x.n}${x.l?' (lote '+x.l+')':''}: quedan ${cn(x.c)} ${x.u} · ${x.a?'aporte sugerido':'precio'} ${$$m(x.p)}`,5),'stock','Ver stock')}
  if(puede('pacientes')){const f=mejor(S.pac,q,p=>p.nombre+' '+p.dni+' '+p.socio);if(f.length){if(f.length===1){const p=f[0],e=repEst(p);return{m:`${p.nombre} · socio ${p.socio}\nREPROCANN: ${e.t}\nRetiró este mes: ${cn(usadoMes(p.id))} de ${cn(p.cupo)} Gr.`,pac:p.id,b:'Abrir ficha'}}return R('Encontré varios:\n'+lista(f,p=>p.nombre+' · socio '+p.socio),'pacientes','Ver pacientes')}}
  return R('No encontré eso. Probá con «¿cuánto se dispensó hoy?», «¿cómo está la caja?» o el nombre de un producto o paciente.');}
-let box=null,voz=false,rec=null;
-const habla=t=>{try{speechSynthesis.cancel();if(!voz)return;const u=new SpeechSynthesisUtterance(t.replace(/\$ ([\d.]+)/g,(m,n)=>n.replace(/\./g,'')+' pesos').replace(/\bGr\./g,'gramos').replace(/\bUnd\./g,'unidades').replace(/•|·/g,','));u.lang='es-AR';speechSynthesis.speak(u)}catch(e){}};
-const SUG=()=>[puede('dispensaciones')&&'¿Cuánto se dispensó hoy?',puede('caja')&&'¿Cómo está la caja?',puede('stock')&&'¿Qué tiene stock bajo?',puede('reprocann')&&'REPROCANN vencidos','¿Qué hay pendiente?'].filter(Boolean).slice(0,4);
-function burb(t,yo,r){const d=document.createElement('div');d.className='am'+(yo?' yo':'');d.textContent=t;if(r&&(r.go||r.pac)&&r.b){d.appendChild(document.createElement('br'));const a=document.createElement('a');a.href='#'+(r.go||'pacientes');a.textContent=r.b+' →';a.onclick=e=>{if(r.pac){e.preventDefault();abre(false);tabPac='datos';fichaPac(r.pac)}else if(innerWidth<=900)abre(false)};d.appendChild(a)}const b=box.querySelector('.ab');b.appendChild(d);b.scrollTop=1e6;}
-function pregunta(t){t=String(t||'').trim().slice(0,200);if(!t)return;burb(t,1);let r;try{r=responde(t)}catch(e){r={m:'No pude resolver esa consulta. Probá con otras palabras.'}}burb(r.m,0,r);habla(r.m);}
-function crea(){box=document.createElement('section');box.id='asis';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-label','Asistente');
- box.innerHTML=`<div class="ah">${im('✨')}<b>Asistente</b><button type="button" class="btn" id="asV" title="Leer las respuestas en voz alta" aria-label="Leer las respuestas en voz alta" aria-pressed="false">🔈</button><button type="button" class="btn" id="asX" title="Cerrar" aria-label="Cerrar">${ic('x')}</button></div><div class="ab" aria-live="polite"></div><div class="as"></div><form><input class="in" id="asQ" autocomplete="off" maxlength="200" placeholder="Preguntame algo" aria-label="Tu pregunta"><button type="button" class="btn" id="asM" title="Hablar" aria-label="Hablar">🎤</button><button class="btn pri" title="Enviar" aria-label="Enviar">➤</button></form>`;
- document.body.appendChild(box);
- box.querySelector('#asX').onclick=()=>abre(false);box.querySelector('form').onsubmit=e=>{e.preventDefault();const i=box.querySelector('#asQ');pregunta(i.value);i.value=''};
- box.querySelector('#asV').onclick=e=>{voz=!voz;e.currentTarget.setAttribute('aria-pressed',voz);e.currentTarget.textContent=voz?'🔊':'🔈';if(!voz)habla('')};
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition,m=box.querySelector('#asM');if(!SR)m.hidden=true,m.style.display='none';else m.onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.lang='es-AR';rec.interimResults=false;m.classList.add('oye');rec.onresult=e=>pregunta(e.results[0][0].transcript);rec.onerror=e=>{if(e.error==='not-allowed')toast('Permití el micrófono para hablar con el asistente','alerta')};rec.onend=()=>{rec=null;m.classList.remove('oye')};try{rec.start()}catch(e){rec=null;m.classList.remove('oye')}};}
-let de=null;
-function abre(v){if(v&&!S.yo)return;if(!box)crea();if(v&&de!==S.yo){de=S.yo;box.querySelector('.ab').innerHTML='';burb('Hola, '+(E(S.yo)?.nombre||'').split(' ')[0]+'. ¿Qué necesitás?')}
- if(v)box.querySelector('.as').innerHTML=SUG().map(x=>`<button type="button">${esc(x)}</button>`).join(''),box.querySelectorAll('.as button').forEach(b=>b.onclick=()=>pregunta(b.textContent));
- box.hidden=!v;$('#asisBtn').setAttribute('aria-expanded',!!v);if(v){if(innerWidth>900)box.querySelector('#asQ').focus()}else{habla('');if(rec)rec.stop()}}
-$('#asisBtn').onclick=()=>abre(!box||box.hidden);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box&&!box.hidden&&$('#md').hidden)abre(false)});
-$('#salir').addEventListener('click',()=>{if(box){abre(false);de=null}});
+/* ---------- el asistente de Vincular Business (js/vb-asistente.js) con los datos de esta demo ---------- */
+const ASN=window.VBAsis.ASN,gest=()=>['Presidencia','Administración'].includes(E(S.yo)?.rol),porU=u=>u==='g'?' el gramo':' la unidad';
+function avisosONG(){const h=iso(hoy),ah=Date.now(),out=[],vS=puede('stock')||puede('dispensar'),vT=puede('stock')?'stock':'dispensar',ts=(f,o)=>Date.parse(f+'T'+(o||'12:00')+':00')||0;
+ const add=(clave,tag,tipo,t,a,scr)=>out.push({id:ASN.hash(clave),clave,tag,tipo,t,a,scr}),vC=puede('caja');
+ ASN.avisos({ahora:ah,comida:false,lotes:[],pend:[],prods:S.vprod.filter(x=>x.activo).map(x=>({id:x.id,name:x.n,unit:'u',price:x.precio*100,cost:0,stock:x.cant,rubro:x.rub})),
+  ventas:(S.ventas||[]).filter(v=>!v.anulada).map(v=>({status:'ok',ts:ts(v.fecha,v.hora),total:(v.total||0)*100,items:(v.items||[]).map(i=>({pid:i.vid,qty:i.cant,price:0}))})),
+  turnos:vC&&S.caja.abierta?[{id:'1',caja:'1',openedAt:Date.parse(S.caja.desde)}]:[],cierres:vC&&gest()?(S.caja.hist||[]).map((x,n)=>({id:x.fecha+n,caja:'1',ts:ts(x.fecha),data:{diff:Math.round((x.ct-x.esp)*100)}})):[]
+ }).forEach(a=>{if(a.tipo==='stock'?!vS:a.tipo==='quieto'||a.tipo==='combo'?!gest():a.tipo!=='caja')return;a.scr=a.tipo==='caja'?'caja':vT;out.push(a)});
+ if(vS){const d0=iso(dia(-13)),q={};S.disp.forEach(x=>{if(!x.anulada&&x.fecha>=d0)x.items.forEach(i=>{if(i.sid)q[i.sid]=(q[i.sid]||0)+i.cant})});let min=0;const R=[];const bajo=new Set(stockBajo().map(s=>s.id));
+  S.stock.forEach(s=>{const n=q[s.id]||0,dl=n>0?s.cant/(n/14):Infinity;if(dl<=7)R.push([dl,s,n]);else if(bajo.has(s.id))min++});R.sort((a,b)=>a[0]-b[0]).slice(0,5).forEach(([dl,s,n])=>{const dd=Math.round(dl);add('lote:'+s.id+':'+h,dl<=3?'Urgente':'Resumen','stock',`${s.nombre}: ${s.cant<=0?'sin stock':`quedan ${cn(s.cant)} ${un(s.unidad)}, alcanza para ${dd<1?'hoy':pl(dd,'día','días')}`}. Se dispensaron ${cn(n)} ${un(s.unidad)} en 14 días.`,'Ingresá el próximo lote o avisá a los pacientes que lo retiran.',vT)});
+  if(min)add('min:'+min+':'+h,'Resumen','stock',pl(min,'preparado llegó','preparados llegaron')+' al stock mínimo.','Revisá el stock y prepará la reposición.',vT)}
+ if(puede('reprocann')){const a=S.pac.filter(p=>p.activo),v=a.filter(p=>repEst(p).c==='no').length,w=a.filter(p=>repEst(p).c==='wa').length;if(v)add('rep:'+v+':'+h,'Urgente','rep',pl(v,'paciente tiene','pacientes tienen')+' el REPROCANN vencido.','Avisales para que lo renueven antes del próximo retiro.','reprocann');if(w)add('repp:'+w+':'+h,'Resumen','rep',pl(w,'REPROCANN está','REPROCANN están')+' por vencer.','Escribiles hoy y se ahorran el apuro.','reprocann')}
+ if(puede('solicitudes')){const n=S.sol.filter(x=>x.estado==='Pendiente').length;if(n)add('sol:'+n+':'+h,'Urgente','pend',pl(n,'solicitud espera','solicitudes esperan')+' respuesta.','Contestalas desde Solicitudes.','solicitudes')}
+ if(puede('club')){const n=S.pac.filter(p=>p.activo&&p.cuota<h.slice(0,7)).length;if(n)add('cuota:'+n+':'+h,'Resumen','pend',pl(n,'cuota de socio está vencida','cuotas de socios están vencidas')+'.','Mandales el recordatorio.','club')}
+ if(gest()&&puede('dispensaciones')){const a1=iso(dia(-1)),n=S.disp.filter(x=>!x.anulada&&x.fecha===a1).length;if(n)add('ayer:'+a1,'Resumen','ventas','Ayer se hicieron '+pl(n,'dispensa','dispensas')+'.','El detalle está en el historial.','dispensaciones')}
+ return out.filter(a=>modOn(a.scr));}
+const AS=window.VBAsis.crear({clave:'demo-ong',clase:'btn',vars:'--aL:var(--ln);--aS:var(--s2);--aA:var(--ac)',im,quien:()=>S.yo||'',responde,avisos:avisosONG,ok:()=>!!S.yo&&!!E(S.yo)&&!$('#app').hidden,modal:()=>!$('#md').hidden,
+ ocupado:()=>!$('#md').hidden||location.hash==='#dispensar',nombre:()=>(E(S.yo)?.nombre||'').replace(/^(Dra?|Lic|Ing)\.\s*/,'').split(' ')[0],toast:(m,x)=>toast(m,x?'alerta':'check'),ir:k=>{location.hash=k},paciente:id=>{tabPac='datos';fichaPac(id)},
+ sug:()=>[puede('dispensaciones')&&'¿Cuánto se dispensó hoy?',puede('caja')&&'¿Cómo está la caja?',puede('reprocann')&&'REPROCANN vencidos',puede('precios')&&'Cambiar un precio','¿Qué hay pendiente?'].filter(Boolean).slice(0,5),
+ precios:{puede:()=>puede('precios')?'':'Tu usuario no puede cambiar aportes ni precios. Pedíselo a Presidencia.',
+  lista:()=>[...S.stock.map(s=>({id:'L:'+s.id,n:s.nombre,p:Math.round(s.aporte*100),por:porU(s.unidad),tipo:'aporte sugerido'})),...S.vprod.filter(x=>x.activo).map(x=>({id:'V:'+x.id,n:x.n,p:Math.round(x.precio*100),por:' la unidad',tipo:'precio'}))],
+  aplicar:(id,nv)=>{const v=id[0]==='V',x=(v?S.vprod:S.stock).find(y=>y.id===id.slice(2));if(!x)return 'No pude cambiarlo. No se modificó nada.';const c=v?'precio':'aporte';log('Precio',`${v?x.n:x.nombre}: ${$$m(x[c])} → ${$$m(nv/100)} · con el asistente`);x[c]=nv/100;guardar();if($('#md').hidden)render();return ''}}});
+$('#asisBtn').onclick=()=>AS.alternar();
+$('#salir').addEventListener('click',()=>AS.cerrar());
+{let u='';const _p=pintaNav;pintaNav=function(){const r=_p.apply(this,arguments);if(u!==S.yo){u=S.yo;if(AS.abierto())AS.cerrar();setTimeout(()=>AS.ronda(),1200)}else AS.insignia();return r}}
+if(S.yo)setTimeout(()=>AS.ronda(),1500);
 window.vbAsis=responde;
 })();

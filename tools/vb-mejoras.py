@@ -8,6 +8,8 @@ if len(sys.argv)>1:
         m=re.search('"'+e.rstrip('\ufe0f')+'\ufe0f?":"(data:image/webp;base64,[A-Za-z0-9+/=]+)"',s);d[e]=m[1] if m else None
         print(e,bool(m))
     x=re.sub(r'/\*IMG\*/.*?/\*FIN\*/',lambda m:'/*IMG*/'+json.dumps({k:v for k,v in d.items() if v},ensure_ascii=False)+'/*FIN*/',x,count=1);open(J,'w').write(x)
+# js/vb-asistente.js (AlmacenRAVE/tools/ong/armar.py) va primero
+x=open(R+'/js/vb-asistente.js').read()+x
 # va DENTRO del script principal (las funciones de la demo son internas), justo después del arranque
 h=open(R+'/index.html').read();A='/* <vb-mejoras> */';Z='/* </vb-mejoras> */'
 h=re.sub('<!-- vb-mejoras -->.*?<!-- /vb-mejoras -->\n?','',h,flags=re.S);h=re.sub(re.escape(A)+'.*?'+re.escape(Z)+'\n','',h,flags=re.S)

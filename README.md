@@ -35,3 +35,8 @@ Igual que en Cannabismática (en `index.html`, que es la demo publicada):
 
 ## Mejoras de Vincular Business (24/12/2026)
 Barra superior con los mismos íconos que las demás demos, menú lateral que se pliega (botón «Dejar fijo») y asistente con voz (✨). Archivo `js/vb-mejoras.js`; se pone en `index.html` con `python3 tools/vb-mejoras.py`. Es una capa: no cambia dispensas, caja ni datos.
+
+## Asistente de Vincular Business (25/12/2026)
+- Mismo asistente que Almacén RAVE (núcleo y cambio de precios compartidos): pestañas «Hablar» y «Avisos», voz con Alt + V mantenido o 🎤, y cambio de aportes y precios con confirmación y registro en la auditoría.
+- Respeta los permisos de cada usuario, no muestra historias clínicas, no da indicaciones de dosis y los avisos no nombran pacientes. Las respuestas se arman en el equipo; el micrófono usa el servicio de voz del navegador.
+- Se genera con `python3 <AlmacenRAVE>/tools/ong/armar.py js/vb-asistente.js` y después `python3 tools/vb-mejoras.py`. Los datos se conectan en `js/vb-mejoras.js`. Prueba: `t/e2e_asistente_1225.py`.
