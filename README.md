@@ -40,3 +40,9 @@ Barra superior con los mismos íconos que las demás demos, menú lateral que se
 - Mismo asistente que Almacén RAVE (núcleo y cambio de precios compartidos): pestañas «Hablar» y «Avisos», voz con Alt + V mantenido o 🎤, y cambio de aportes y precios con confirmación y registro en la auditoría.
 - Respeta los permisos de cada usuario, no muestra historias clínicas, no da indicaciones de dosis y los avisos no nombran pacientes. Las respuestas se arman en el equipo; el micrófono usa el servicio de voz del navegador.
 - Se genera con `python3 <AlmacenRAVE>/tools/ong/armar.py js/vb-asistente.js` y después `python3 tools/vb-mejoras.py`. Los datos se conectan en `js/vb-mejoras.js`. Prueba: `t/e2e_asistente_1225.py`.
+
+## Control de caja (25/12/2026)
+- **Quien no puede cerrar la caja** no ve lo esperado y tiene «🧮 Contar la caja» en Gestión de caja: cuenta billetes, tarjetas y transferencias. Si no coincide cuenta una vez más, sin que se le diga cuánto falta. No cierra la caja: el cierre se hace como siempre.
+- **Quien puede cerrarla** tiene «🔎 Control de caja»: operaciones sin terminar por persona (productos quitados, cantidades bajadas, dispensas borradas o en pausa descartadas), conteos contra lo esperado y pérdidas del mes.
+- Todo queda en la auditoría («Control: …»); no se modifica ningún dato anterior. El conteo a ciegas se apaga con un botón en la misma pantalla (permiso de Configuración).
+- Se genera desde `AlmacenRAVE/tools/control` (`actualizar.sh`).
