@@ -63,7 +63,7 @@ function tema(){const o=S.cfg.tema==='dark',b=$('#tema');b.innerHTML=im(o?'☀�
 const _t=aplicarTema;aplicarTema=function(){const r=_t.apply(this,arguments);tema();return r;};tema();
 
 /* ---------- 2) menú lateral plegable ---------- */
-const side=$('#side'),app=$('#app'),K=()=>'vbong.menu:'+(S.yo||''),fijo=()=>{try{return localStorage.getItem(K())==='fijo'}catch(e){return false}};
+const side=$('#side'),app=$('#app'),K=()=>'vbong.menu:'+(S.yo||''),fijo=()=>{/* en la demo el menú arranca fijo */let v=null;try{v=localStorage.getItem(K())}catch(e){}return v?v==='fijo':true};
 const PI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const SI={'Dispensario y caja':'💵','Pacientes':'👥','Producción y stock':'📦','Socios':'⭐','Equipo':'👔','Sistema':'⚙️'};
 const pin=document.createElement('button');pin.type='button';pin.className='mj-pin';side.querySelector('.bp-foot').prepend(pin);
