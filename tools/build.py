@@ -3,6 +3,8 @@ Uso: python3 tools/build.py   (necesita esbuild: /opt/npm-tools/node_modules/.bi
 - js/config.js y js/pre.js quedan aparte y primero: config del cliente y pedido anticipado del menú.
 - El nombre lleva la huella del contenido (?v=<hash>): cada cambio llega solo, sin caché vieja.
 - Las pruebas usan dev.html (pueden reemplazar módulos sueltos); t/_bundle_smoke.py prueba index.html."""
+import sys
+if '--si-pisar-la-demo' not in sys.argv: sys.exit('NO USAR: este armado es del sistema viejo y pisa la demo publicada (index.html). La demo se edita en index.html y js/vb-*.js, y se arma con tools/vb-mejoras.py')
 import hashlib, os, re, shutil, subprocess, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
 ESB = shutil.which('esbuild') or '/opt/npm-tools/node_modules/.bin/esbuild'
