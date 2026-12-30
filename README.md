@@ -30,7 +30,7 @@ Igual que en Cannabismática (en `index.html`, que es la demo publicada):
 - **Caja**: «Anular venta» (devuelve el stock y registra el egreso). **Arqueo y cierre con totales por rubro**: Ingresos · Egresos · Neto (🌿 Dispensa · 🛍️ Parafernalia · otros ingresos y egresos) y el Total, que cierra con lo que entró y salió de la caja; se guardan en el historial y en el **ticket del cierre**.
 - Prueba: `t/e2e_venta_rubros_1219.py` (37 controles). Nota: la versión modular (`dev.html` + `js/`) es anterior y no es la publicada; no se tocó ni se volvió a armar (`tools/build.py` reemplazaría la demo publicada).
 
-## V27.67 · Acceso del equipo con el diseño de Vincular Business (06/12/2026)
+## Acceso del equipo con el diseño de Vincular Business (06/12/2026)
 - Pantalla dividida (tarjeta de ingreso + panel violeta con lo que hace el sistema) y pie de Vincular Business. No cambia cómo se entra. Archivo `js/vb-login-skin.js` (generado por `<AlmacenRAVE>/tools/demos/vb_login_skin.py ong index.html`).
 
 ## Mejoras de Vincular Business (24/12/2026)
