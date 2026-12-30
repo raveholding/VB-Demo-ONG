@@ -46,3 +46,7 @@ Barra superior con los mismos íconos que las demás demos, menú lateral que se
 - **Quien puede cerrarla** tiene «🔎 Control de caja»: operaciones sin terminar por persona (productos quitados, cantidades bajadas, dispensas borradas o en pausa descartadas), conteos contra lo esperado y pérdidas del mes.
 - Todo queda en la auditoría («Control: …»); no se modifica ningún dato anterior. El conteo a ciegas se apaga con un botón en la misma pantalla (permiso de Configuración).
 - Se genera desde `AlmacenRAVE/tools/control` (`actualizar.sh`).
+
+## Funciones de Vincular Business 1.0 (29/12/2026)
+- Calendario con recordatorios (Alt + A), «Consultar» aporte y stock sin cargar (Alt + P), motivo si la dispensa entera queda sin entregar, Informes, avisos y sonidos del equipo y la versión en Configuración. Se prenden o apagan en Configuración → Funciones.
+- Se genera con `<AlmacenRAVE>/tools/ong/armar-extras.py demo js/vb-extras.js` y después `python3 tools/vb-mejoras.py`. Prueba: `t/e2e_extras_1229.py`.

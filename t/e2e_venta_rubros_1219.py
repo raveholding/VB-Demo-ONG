@@ -91,6 +91,7 @@ with sync_playwright() as pw:
     ir('dispensar'); marca('[data-vprod="VP-3"]'); p.click('#conf'); p.wait_for_timeout(250)
     chk(p.locator('#fVt').count() == 0 and st("S.ventas.length") == 2, 'con la caja cerrada no se cobra')
     p.keyboard.press('F7'); p.wait_for_timeout(150)
+    if p.locator('.vbx-m').count(): p.locator('.vbx-m [name=mt]').first.check(); p.click('.vbx-m form [type=submit]'); p.wait_for_timeout(200)
     # alta de rubro y producto
     ir('stock'); p.click('[data-tst="vta"]'); p.wait_for_timeout(200)
     p.click('#vrN'); p.fill('#fVr [name=n]', 'Indumentaria'); p.click('#fVr button'); p.wait_for_timeout(200)

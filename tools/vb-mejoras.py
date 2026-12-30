@@ -12,6 +12,8 @@ if len(sys.argv)>1:
 x=open(R+'/js/vb-asistente.js').read()+x
 # js/vb-control.js (AlmacenRAVE/tools/control/armar.py) va al final
 x=x.rstrip()+'\n'+open(R+'/js/vb-control.js').read().rstrip()+'\n'
+# js/vb-extras.js (AlmacenRAVE/tools/ong/armar-extras.py demo) cierra: calendario, consultar, motivo, informes y avisos
+x=x+open(R+'/js/vb-extras.js').read().rstrip()+'\n'
 # va DENTRO del script principal (las funciones de la demo son internas), justo después del arranque
 h=open(R+'/index.html').read();A='/* <vb-mejoras> */';Z='/* </vb-mejoras> */'
 h=re.sub('<!-- vb-mejoras -->.*?<!-- /vb-mejoras -->\n?','',h,flags=re.S);h=re.sub(re.escape(A)+'.*?'+re.escape(Z)+'\n','',h,flags=re.S)
