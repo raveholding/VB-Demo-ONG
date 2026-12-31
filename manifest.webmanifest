@@ -2,7 +2,7 @@
   "name": "Tu Asociación Cannábica · Sistema VB ONG",
   "short_name": "Tu Asociación",
   "description": "Sistema de gestión de la asociación (uso exclusivo del equipo).",
-  "id": "./?app=equipo",
+  "id": "/?app=equipo&de=vb-demo-ong",
   "start_url": "./index.html#acceso",
   "scope": "./",
   "display": "standalone",
