@@ -39,10 +39,14 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acs);outline-offset
   <div class="card">
     <div class="marca"><span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21c0-5 0-9 0-12M12 9c-1-3-4-5-7-5 0 4 3 6 7 7m0-2c1-3 4-5 7-5 0 4-3 6-7 7M12 14c-2-1-5-1-7 1 2 2 5 2 7 0m0 0c2-1 5-1 7 1-2 2-5 2-7 0"/></svg></span><div><b>Asociación Civil Raíz</b><small>Sistema VB · ONG</small></div></div>
     <h1>Hola, ¿quién ingresa?</h1>
-    <p>Apoyá el dedo en el lector para entrar con tu usuario.</p>
+    <p>Apoyá el dedo en el lector o elegí otra forma de entrar.</p>
     <div style="display:grid;gap:10px;margin-top:22px">
       <button class="btn pri big" id="lgHuella"><svg class="ic"><use href="#i-huella"/></svg>Ingresar con huella</button>
-      <button class="btn" id="lgPin">Usar PIN</button><a class="btn" href="#" id="lgPub">Ver el menú público</a>
+      <button class="btn" id="lgPin">Usar PIN</button>
+      <button class="btn" id="lgMail">Correo y clave</button>
+      <form id="lgMailF" hidden style="display:grid;gap:8px"><input class="in" id="lgMailIn" type="email" value="presidencia@raiz.example" aria-label="Correo"><input class="in" id="lgMailCl" type="password" value="demo1234" aria-label="Clave"><button class="btn pri">Entrar</button></form>
+      <button class="btn" id="lgGoo" style="background:#fff;color:#1f1f1f;border:1px solid #dadce0"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Continuar con Google</button>
+      <a class="btn" href="#" id="lgPub">Ver el menú público</a>
       <form id="lgPinF" hidden style="display:flex;gap:8px"><input class="in" id="lgPinIn" inputmode="numeric" maxlength="4" placeholder="PIN de 4 números (demo: 1234)" aria-label="PIN"><button class="btn pri">Entrar</button></form>
       <p id="lgErr" style="color:var(--no);font-size:13px" hidden>PIN incorrecto. En la demo es 1234.</p>
     </div>
@@ -1165,7 +1169,10 @@ function aplicarTema(){const r=document.documentElement;if(S.cfg.tema==='dark')r
 /* ---------- arranque ---------- */
 function entrar(e){S.yo=e.id;cerrarPub();if(location.hash==='#acceso')history.replaceState(null,'','#inicio');log('Ingreso',e.nombre);guardar();$('#login').hidden=true;$('#app').hidden=false;$('#yoAv').textContent=ini(e.nombre);$('#yoN').textContent=e.nombre;$('#yoR').textContent=e.rol;chipDrive();if(!puede(location.hash.slice(1)||'inicio')){history.replaceState(null,'','#inicio')}render()}
 $('#lgHuella').onclick=async()=>{const e=await huella({tit:'Ingresar',grupo:'eq',sugerido:'E01'});if(e)entrar(e)};
-$('#lgPin').onclick=()=>{$('#lgPinF').hidden=false;$('#lgPinIn').focus()};
+$('#lgPin').onclick=()=>{$('#lgMailF').style.display='none';$('#lgMailF').hidden=true;$('#lgPinF').hidden=false;$('#lgPinIn').focus()};
+$('#lgMailF').style.display='none';$('#lgMail').onclick=()=>{$('#lgPinF').hidden=true;$('#lgErr').hidden=true;$('#lgMailF').hidden=false;$('#lgMailF').style.display='grid';$('#lgMailF button').focus()};
+$('#lgMailF').onsubmit=e=>{e.preventDefault();if(!$('#lgMailIn').value||!$('#lgMailCl').value)return toast('Escribí el correo y la clave','alerta');entrar(E('E01'))};
+$('#lgGoo').onclick=()=>{entrar(E('E01'));toast('Ejemplo: en tu sistema, Google confirma tu correo y entrás con tu usuario.')};
 $('#lgPinF').onsubmit=e=>{e.preventDefault();const u=S.eq.find(x=>x.pin&&x.pin===$('#lgPinIn').value);if(u)entrar(u);else $('#lgErr').hidden=false};
 $('#salir').onclick=()=>{log('Salida',E(S.yo)?.nombre||'');S.yo=null;guardar();$('#app').hidden=true;$('#login').hidden=false;history.replaceState(null,'','#acceso')};
 $('#lgPub').onclick=e=>{e.preventDefault();location.hash='';rutaPublica()};
